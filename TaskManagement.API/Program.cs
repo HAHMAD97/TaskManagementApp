@@ -34,8 +34,7 @@ var jwtSettings = builder.Configuration.GetSection("JwtSettings"); var secretKey
 // Configure the HTTP request pipeline 
  if (app.Environment.IsDevelopment()) 
  { 
-    //app.UseSwagger(); 
-    //app.UseSwaggerUI(); 
+    app.MapOpenApi();
  } 
 // IMPORTANT: Authentication must come before Authorization 
 app.UseAuthentication(); 
