@@ -1,6 +1,6 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using TaskManagement.Core.DTOs;
 using TaskManagement.Core.Interfaces;
 using TaskManagement.Core.Models;
@@ -8,6 +8,7 @@ namespace TaskManagement.API.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize] // This protects all endpoints in this controller
 public class TasksController : ControllerBase
 {
     private readonly ITaskRepository _repository;
@@ -24,6 +25,7 @@ public class TasksController : ControllerBase
         return Ok(tasks);
     }
     
+    [Authorize] // This protects all endpoints in this controller
     // GET: api/tasks/{id}      
     [HttpGet("{id}")]
     public async Task<ActionResult<TaskItem>> GetTask(int id)
