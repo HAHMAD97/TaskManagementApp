@@ -8,6 +8,7 @@ using TaskManagement.Infrastructure.Repositories;
 var builder = WebApplication.CreateBuilder(args); 
 // Add services to the container 
 builder.Services.AddControllers(); 
+builder.Services.AddOpenApi();
 
 // Configure SQLite Database 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -30,10 +31,14 @@ var jwtSettings = builder.Configuration.GetSection("JwtSettings"); var secretKey
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey)),
         ClockSkew = TimeSpan.Zero // Optional: removes default 5 min tolerance 
     };
-}); builder.Services.AddAuthorization(); var app = builder.Build(); 
+});
+builder.Services.AddAuthorization();
+var app = builder.Build(); 
 // Configure the HTTP request pipeline 
  if (app.Environment.IsDevelopment()) 
  { 
+    // app.UseSwagger();
+    // app.UseSwaggerUI();
     app.MapOpenApi();
  } 
 // IMPORTANT: Authentication must come before Authorization 
